@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 320px;
+    background: #000;
+}
+
+.display {
+    padding: 30px 20px;
+    text-align: right;
+    min-height: 120px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.display-text {
+    color: #fff;
+    font-size: 64px;
+    font-weight: 300;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 0 10px 20px;
+}
+
+.btn {
+    border: none;
+    border-radius: 50%;
+    font-size: 32px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: filter 0.1s;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+    filter: brightness(1.3);
+}
+
+/* Number buttons - dark gray */
+.btn.number {
+    background: #333;
+    color: #fff;
+}
+
+/* Function buttons - light gray */
+.btn.function {
+    background: #a5a5a5;
+    color: #000;
+    font-size: 28px;
+}
+
+/* Operator buttons - orange */
+.btn.operator {
+    background: #ff9f0a;
+    color: #fff;
+}
+
+.btn.operator.active {
+    background: #fff;
+    color: #ff9f0a;
+}
+
+/* Zero button spans 2 columns */
+.btn.zero {
+    grid-column: 1 / 3;
+    border-radius: 50px;
+    aspect-ratio: auto;
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 32px;
+}
+
+/* Responsive font sizes for smaller screens */
+@media (max-width: 360px) {
+    .display-text {
+        font-size: 52px;
+    }
+
+    .btn {
+        font-size: 28px;
+    }
+
+    .btn.function {
+        font-size: 24px;
+    }
+}
+
+/* Responsive font sizes for display based on number length */
+.display-text.long {
+    font-size: 48px;
+}
+
+.display-text.very-long {
+    font-size: 36px;
+}
